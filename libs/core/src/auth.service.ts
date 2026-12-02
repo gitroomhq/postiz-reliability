@@ -1,4 +1,5 @@
 import { sign, verify } from 'jsonwebtoken';
+import { hashSync, compareSync } from 'bcrypt';
 import crypto from 'crypto';
 // @ts-ignore
 import EVP_BytesToKey from 'evp_bytestokey';
@@ -17,6 +18,12 @@ function deriveKeyIv(secret: string) {
 }
 
 export class AuthService {
+  static hashPassword(password: string) {
+    return hashSync(password, 10);
+  }
+  static comparePassword(password: string, hash: string) {
+    return compareSync(password, hash);
+  }
   static signJWT(value: object, expiresIn?: number) {
     return sign(value, process.env.JWT_SECRET!, expiresIn ? { expiresIn } : {});
   }
