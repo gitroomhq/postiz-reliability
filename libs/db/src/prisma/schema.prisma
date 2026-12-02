@@ -143,6 +143,7 @@ model Member {
   id        String     @id @default(uuid())
   email     String     @unique
   role      Role       @default(VIEWER)
+  password  String?
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
   deletedAt DateTime?

@@ -26,9 +26,9 @@ export default async function DashboardLayout({
           <Link href="/audit" className="hover:text-neutral-100">Audit log</Link>
         </nav>
         <div className="flex-1" />
-        <div className="text-neutral-400">
+        <Link href="/account" className="text-neutral-400 hover:text-neutral-100">
           {session.member.email} ({session.member.role.toLowerCase()})
-        </div>
+        </Link>
         <form action="/api/auth/logout" method="post">
           <button className="text-neutral-400 hover:text-neutral-100">Sign out</button>
         </form>

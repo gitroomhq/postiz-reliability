@@ -5,20 +5,9 @@ import { prisma } from '@reliability/db/prisma';
 import { AuthService } from '@reliability/core/auth.service';
 
 export const AUTH_COOKIE = 'reliability_auth';
-export const OAUTH_STATE_COOKIE = 'reliability_oauth_state';
 const SESSION_SECONDS = 60 * 60 * 24 * 30;
 
 export type Session = { member: Member; scopes: string[]; actor: string };
-
-export const isAllowedEmail = (email: string) =>
-  /^[^@\s]+@postiz\.com$/i.test(email);
-
-export const devLoginEnabled = () =>
-  process.env.AUTH_DEV_LOGIN === 'true' &&
-  process.env.NODE_ENV !== 'production';
-
-export const googleLoginEnabled = () =>
-  !!process.env.GOOGLE_CLIENT_ID && !!process.env.GOOGLE_CLIENT_SECRET;
 
 export const getSession = async (): Promise<Session | null> => {
   const authorization = (await headers()).get('authorization') || '';
@@ -77,18 +66,7 @@ export const requireSession = async (admin = false) => {
   return { session };
 };
 
-export const loginResponse = async (email: string) => {
-  const member = await prisma.member.upsert({
-    where: { email: email.toLowerCase() },
-    update: {},
-    create: { email: email.toLowerCase() },
-  });
-  if (member.deletedAt) {
-    return NextResponse.redirect(
-      new URL('/login?error=disabled', process.env.APP_URL),
-      303
-    );
-  }
+export const loginResponse = (member: Member) => {
   const response = NextResponse.redirect(new URL('/', process.env.APP_URL), 303);
   response.cookies.set(AUTH_COOKIE, AuthService.signJWT({ id: member.id }, SESSION_SECONDS), {
     httpOnly: true,

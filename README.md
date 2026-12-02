@@ -18,7 +18,7 @@ Moving gamma, email and AI analysis stay dry-run until their credentials are set
 
 | Path | What |
 |---|---|
-| `apps/web` | Next.js dashboard: runs, SLIs, test targets, audit log, admin commands, Google sign-in for postiz.com accounts |
+| `apps/web` | Next.js dashboard: runs, SLIs, test targets, audit log, admin commands, email and password sign-in |
 | `apps/worker` | Temporal worker: the controller and cycle workflows and their activities |
 | `scenarios` | Playwright scenarios and fixtures |
 | `libs/core` | Shared code: auth, GitHub, deploy, email, AI and Postiz clients, platform cleanup |
@@ -28,10 +28,10 @@ Moving gamma, email and AI analysis stay dry-run until their credentials are set
 
 Requirements: Node.js 22, pnpm, Docker, and a local [Postiz](https://github.com/gitroomhq/postiz-app) to test against.
 
-1. Copy `.env.example` to `.env` and fill it in. Generate your own `JWT_SECRET` and `ENCRYPTION_KEY`. Leave `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` empty to use the dev login.
+1. Copy `.env.example` to `.env` and fill it in. Generate your own `JWT_SECRET` and `ENCRYPTION_KEY`.
 2. Start Postgres and Temporal: `pnpm dev:docker` (Postgres on 5442, Temporal on 7243, Temporal UI on http://localhost:8088).
 3. Install and create the schema: `pnpm install`, then `pnpm prisma-db-push`.
-4. Make yourself an admin: `pnpm seed:admin you@postiz.com`.
+4. Create your account: `pnpm seed:member you@postiz.com admin`. It prints a temporary password once; sign in and change it from your email in the dashboard header. Create teammates the same way (`admin` or `viewer`).
 5. Run a local Postiz from its own worktree on main, with a test org whose channels are test accounts only (every run publishes real posts to them).
 6. Seed the target: put that org's API key in `SEED_POSTIZ_API_KEY`, then `pnpm seed:target local http://localhost:3000 <integration id> ...` with the IDs of the channels to test.
 7. Start the dashboard (`pnpm dev:web`, http://localhost:4300) and the worker (`pnpm dev:worker`).
