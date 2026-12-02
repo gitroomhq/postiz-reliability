@@ -4,7 +4,7 @@ const results: Record<string, { text: string; className: string }> = {
   changed: { text: 'Password changed.', className: 'text-green-400' },
   wrong: { text: 'The current password is wrong.', className: 'text-red-400' },
   invalid: {
-    text: 'The new password must have at least 12 characters and match its confirmation.',
+    text: 'The new password must have 12 to 72 characters and match its confirmation.',
     className: 'text-red-400',
   },
 };
@@ -24,7 +24,7 @@ export default async function AccountPage({
       <h1 className="text-lg font-semibold">Change password</h1>
       {!!result && <div className={result.className}>{result.text}</div>}
       <input name="current" type="password" required placeholder="Current password" className={input} />
-      <input name="next" type="password" required minLength={12} placeholder="New password (12+ characters)" className={input} />
+      <input name="next" type="password" required minLength={12} placeholder="New password (12 to 72 characters)" className={input} />
       <input name="confirm" type="password" required minLength={12} placeholder="Confirm new password" className={input} />
       <button className="rounded bg-neutral-700 px-3 py-2 font-medium">Change password</button>
     </form>

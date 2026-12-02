@@ -23,16 +23,22 @@ export const POST = async (request: NextRequest) => {
   ) {
     return back('wrong');
   }
-  if (next.length < 12 || next !== String(form.get('confirm') || '')) {
+  if (
+    next.length < 12 ||
+    Buffer.byteLength(next) > 72 ||
+    next !== String(form.get('confirm') || '')
+  ) {
     return back('invalid');
   }
-  await prisma.member.update({
-    where: { id: session.member.id },
-    data: { password: AuthService.hashPassword(next) },
-    select: { id: true },
-  });
-  await prisma.auditLog.create({
-    data: { memberId: session.member.id, actor: session.actor, action: 'member.password' },
-  });
+  await prisma.$transaction([
+    prisma.member.update({
+      where: { id: session.member.id },
+      data: { password: AuthService.hashPassword(next) },
+      select: { id: true },
+    }),
+    prisma.auditLog.create({
+      data: { memberId: session.member.id, actor: session.actor, action: 'member.password' },
+    }),
+  ]);
   return back('changed');
 };
