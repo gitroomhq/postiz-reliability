@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getSession } from '@reliability/web/lib/auth';
 
@@ -24,6 +25,9 @@ export default async function LoginPage({
         <input name="email" type="email" required placeholder="name@postiz.com" className={input} />
         <input name="password" type="password" required placeholder="Password" className={input} />
         <button className="rounded bg-neutral-700 px-3 py-2 font-medium">Sign in</button>
+        <Link href="/signup" className="text-center text-sm text-neutral-400 hover:text-neutral-200">
+          No account? Sign up
+        </Link>
       </form>
     </div>
   );

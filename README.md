@@ -31,7 +31,7 @@ Requirements: Node.js 22, pnpm, Docker, and a local [Postiz](https://github.com/
 1. Copy `.env.example` to `.env` and fill it in. Generate your own `JWT_SECRET` and `ENCRYPTION_KEY`.
 2. Start Postgres and Temporal: `pnpm dev:docker` (Postgres on 5442, Temporal on 7243, Temporal UI on http://localhost:8088).
 3. Install and create the schema: `pnpm install`, then `pnpm prisma-db-push`.
-4. Create your account: `pnpm seed:member you@postiz.com admin`. It prints a temporary password once; sign in and change it from your email in the dashboard header. Create teammates the same way (`admin` or `viewer`).
+4. Create your account: once the dashboard runs (step 7), sign up at http://localhost:4300/signup with your @postiz.com email (every sign-up is an admin). Or now, `pnpm seed:member you@postiz.com admin`, which prints a temporary password once; change it from your email in the dashboard header.
 5. Run a local Postiz from its own worktree on main, with a test org whose channels are test accounts only (every run publishes real posts to them).
 6. Seed the target: put that org's API key in `SEED_POSTIZ_API_KEY`, then `pnpm seed:target local http://localhost:3000 <integration id> ...` with the IDs of the channels to test.
 7. Start the dashboard (`pnpm dev:web`, http://localhost:4300) and the worker (`pnpm dev:worker`).
