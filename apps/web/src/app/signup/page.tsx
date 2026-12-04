@@ -18,7 +18,8 @@ export default async function SignupPage({
   if (await getSession()) {
     redirect('/');
   }
-  const error = errors[(await searchParams).error || ''];
+  const key = (await searchParams).error || '';
+  const error = Object.prototype.hasOwnProperty.call(errors, key) ? errors[key] : undefined;
   return (
     <div className="flex min-h-screen items-center justify-center">
       <form

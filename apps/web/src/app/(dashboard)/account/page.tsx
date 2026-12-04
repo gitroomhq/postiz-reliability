@@ -14,7 +14,8 @@ export default async function AccountPage({
 }: {
   searchParams: Promise<{ result?: string }>;
 }) {
-  const result = results[(await searchParams).result || ''];
+  const key = (await searchParams).result || '';
+  const result = Object.prototype.hasOwnProperty.call(results, key) ? results[key] : undefined;
   return (
     <form
       action="/api/auth/password"
