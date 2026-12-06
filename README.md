@@ -45,6 +45,10 @@ On the dashboard's Test targets page, save platform credentials (for example a T
 - **Resume after a red:** the dashboard's Resume button, with a reason.
 - **List scenarios:** `pnpm scenarios:list`.
 
+## Deploying
+
+The cloud deployment's infrastructure and its deploy workflow (`deploy-staging-reliability`) live in postiz-aws. The workflow is started by hand with a branch of this repository: it builds the images from this repository's `Dockerfile`, runs `prisma db push`, and restarts the dashboard and the worker.
+
 ## Contributing
 
 - Read `CLAUDE.md` for the house rules: pnpm only, Prisma only, follow postiz-app's patterns, integrations dry-run by default.
