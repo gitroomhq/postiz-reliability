@@ -7,7 +7,7 @@
 - SWR with one hook per request, never wrapped in eslint-disable.
 - Never change a deployed workflow in place; add a new version.
 - Never read `.env`, never log secrets, encrypt credentials at rest.
-- Integrations stay dry-run unless live credentials are set. Nothing writes to postiz-app, postiz-aws, GitHub, AWS, gamma or prod outside the milestone that allows it.
+- Integrations stay dry-run unless live credentials are set. Nothing writes to postiz-app, postiz-aws, GitHub, AWS, staging or prod outside the milestone that allows it.
 - Minimal comments.
 - Don't edit `reliability-*.md` or `requirements.md` unless asked.
 - CodeRabbit doesn't review this repo automatically: after opening a PR, trigger it with a PR comment `@coderabbitai review`.

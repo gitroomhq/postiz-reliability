@@ -1,18 +1,18 @@
 # Postiz Reliability
 
-Tests each new [Postiz](https://github.com/gitroomhq/postiz-app) build on a gamma environment before it reaches production. It runs in shadow mode: it reports, and changes nothing about how main is merged or deployed.
+Tests each new [Postiz](https://github.com/gitroomhq/postiz-app) build on the staging environment before it reaches production. It runs in shadow mode: it reports, and changes nothing about how main is merged or deployed.
 
 ## How it works
 
 Every 4 hours, or on demand from the dashboard, a cycle:
 
 1. Collects main's commits since the last green run (none means the cycle is skipped).
-2. Moves postiz-app's `gamma` branch to main's newest commit, then waits for gamma's deploy run in GitHub Actions.
-3. Checks the test channels, then runs the Playwright scenarios against gamma: the API and MCP answer, and real posts publish to test channels (text, image, scheduled) and are deleted afterwards where the platform allows.
+2. Moves postiz-app's `gamma` branch to main's newest commit, then waits for its deploy run to staging in GitHub Actions.
+3. Checks the test channels, then runs the Playwright scenarios against staging: the API and MCP answer, and real posts publish to test channels (text, image, scheduled) and are deleted afterwards where the platform allows.
 4. Re-runs each failure once to confirm it, classifies it (code, infrastructure, external platform), and records the verdict.
 5. On a confirmed red, emails the alert and halts. An admin resumes from the dashboard, with a reason that goes to the audit log.
 
-Moving gamma, email and AI analysis stay dry-run until their credentials are set (`GAMMA_WRITES`, `SES_REGION`, `OPENAI_API_KEY`).
+Moving the `gamma` branch, email and AI analysis stay dry-run until their credentials are set (`GAMMA_WRITES`, `SES_REGION`, `OPENAI_API_KEY`).
 
 ## Layout
 
